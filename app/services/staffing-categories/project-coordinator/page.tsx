@@ -1,10 +1,31 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ContactForm from "@/components/contact-form"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function ProjectEngineersPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/services/staffing-categories/project-coordinator", {
+    context: { role: "Project Engineers" },
+    fallback: {
+      title: "Offshore Project Engineers — Civil Engineering Project Management | Signature Outsourcing",
+      description:
+        "Hire dedicated Project Engineers and Project Coordinators in the Philippines to manage scheduling, RFIs, submittals, and project administration.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function ProjectEngineersPage() {
+  const seo = await resolveSeo("/services/staffing-categories/project-coordinator", {
+    context: { role: "Project Engineers" },
+  })
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">

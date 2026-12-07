@@ -8,111 +8,235 @@
   --secondary: #ff0099;
   --secondary-dark: #e02e5a;
   --background: #0a2642;
+  --navy-deep: #061526;
+  --navy-mid: #0d3d62;
   --light-background: #e6f9ff;
   --text: #ffffff;
-  --text-dark: #1a202c;
-  --gray-light: #f7fafc;
+  --text-dark: #0a2642;
+  --gray-light: #f4f8fb;
   --gray-medium: #e2e8f0;
-  --gray-dark: #718096;
+  --gray-dark: #52647a;
+  --ease-arch: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
-
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
   color: var(--text-dark);
-  background: white;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
-    "Helvetica Neue", sans-serif;
+  background: #ffffff;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
 }
 
-/* Smooth animations for all interactive elements */
-a,
-button,
-input,
-select,
-textarea {
-  transition: all 0.3s ease;
+/* Architectural easing utility */
+.ease-arch {
+  transition-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-/* Subtle hover effect for cards */
-.card:hover {
-  transform: translateY(-5px);
+/* Pause infinite marquee on hover */
+.marquee-group:hover .marquee-track,
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-slow {
+  animation-play-state: paused;
 }
 
-/* Gradient animations */
-.gradient-animation {
-  background-size: 200% 200%;
-  animation: gradient 15s ease infinite;
+/* Blueprint subtle grid overlay */
+.bg-blueprint-light,
+.bg-architectural-grid-light {
+  background-image: linear-gradient(to right, rgba(10, 38, 66, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 38, 66, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.bg-blueprint-dark,
+.bg-architectural-grid {
+  background-image: linear-gradient(to right, rgba(0, 194, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 194, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Pulse animation for attention-grabbing elements */
-.pulse {
-  animation: pulse 2s infinite;
+/* Architectural Ruler Tick-Mark Divider (Metobuild Motif) */
+.ruler-divider {
+  width: 100%;
+  height: 16px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(10, 38, 66, 0.22) 0px,
+      rgba(10, 38, 66, 0.22) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 194, 255, 0.75) 0px,
+      rgba(0, 194, 255, 0.75) 1.5px,
+      transparent 1.5px,
+      transparent 70px
+    );
+  background-size: 100% 8px, 100% 16px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
+.ruler-divider-dark {
+  width: 100%;
+  height: 16px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 194, 255, 0.85) 0px,
+      rgba(0, 194, 255, 0.85) 1.5px,
+      transparent 1.5px,
+      transparent 70px
+    );
+  background-size: 100% 8px, 100% 16px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Diagonal hatched band motif */
+.bg-diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(10, 38, 66, 0.08),
+    rgba(10, 38, 66, 0.08) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+.bg-diagonal-hatch-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(0, 194, 255, 0.12),
+    rgba(0, 194, 255, 0.12) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+/* Architectural Ruler Tick-Mark Divider (Metobuild Motif) */
+.ruler-divider {
+  width: 100%;
+  height: 16px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(10, 38, 66, 0.22) 0px,
+      rgba(10, 38, 66, 0.22) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 194, 255, 0.75) 0px,
+      rgba(0, 194, 255, 0.75) 1.5px,
+      transparent 1.5px,
+      transparent 70px
+    );
+  background-size: 100% 8px, 100% 16px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+}
+
+.ruler-divider-dark {
+  width: 100%;
+  height: 16px;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 194, 255, 0.85) 0px,
+      rgba(0, 194, 255, 0.85) 1.5px,
+      transparent 1.5px,
+      transparent 70px
+    );
+  background-size: 100% 8px, 100% 16px;
+  background-position: bottom left, bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Smooth hover-reveal accordion/drawer helper */
+.hover-reveal-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.35s ease;
+  opacity: 0;
+}
+
+.group:hover .hover-reveal-grid,
+.group:focus-within .hover-reveal-grid {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hover-reveal-inner {
+  overflow: hidden;
+}
+
+/* Angled Diagonal Card Clip (Metobuild Services Overlay) */
+.clip-diagonal-top {
+  clip-path: polygon(0 16%, 100% 0%, 100% 100%, 0% 100%);
 }
 
 @layer components {
-  /* Modern button styles */
+  .btn-meto {
+    @apply inline-flex items-center gap-4 bg-[#00c2ff] text-[#061526] font-display uppercase tracking-wider text-xl font-semibold pl-6 pr-2 py-2 rounded-sm shadow-lg;
+    @apply hover:bg-white transition-all duration-300;
+  }
+
+  .btn-meto-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 bg-[#061526] text-white rounded-sm;
+    @apply group-hover:bg-[#ff0099] transition-colors duration-300;
+  }
+
+  .btn-meto-dark {
+    @apply inline-flex items-center gap-4 bg-[#0a1f35] text-white font-display uppercase tracking-wider text-xl font-semibold pl-6 pr-2 py-2 rounded-sm shadow-lg;
+    @apply hover:bg-[#0d3d62] transition-all duration-300;
+  }
+
+  .btn-meto-dark-icon {
+    @apply inline-flex items-center justify-center w-10 h-10 bg-[#00c2ff] text-[#061526] rounded-sm;
+    @apply group-hover:bg-[#ff0099] group-hover:text-white transition-colors duration-300;
+  }
+
   .btn-primary {
-    @apply bg-[#00c2ff] text-white font-medium rounded-full px-6 py-3 shadow-sm;
-    @apply hover:bg-[#00a8e6] hover:shadow-md;
+    @apply bg-[#00c2ff] text-[#061526] font-semibold rounded px-6 py-3 shadow-sm;
+    @apply hover:bg-[#00a8e6] hover:text-white hover:shadow-md;
     @apply transition-all duration-300;
   }
 
   .btn-secondary {
-    @apply bg-[#ff0099] text-white font-medium rounded-full px-6 py-3 shadow-sm;
+    @apply bg-[#ff0099] text-white font-semibold rounded px-6 py-3 shadow-sm;
     @apply hover:bg-[#e02e5a] hover:shadow-md;
     @apply transition-all duration-300;
   }
 
   .btn-outline {
-    @apply border border-white text-white font-medium rounded-full px-6 py-3;
+    @apply border border-white/40 text-white font-semibold rounded px-6 py-3;
     @apply hover:bg-white hover:text-[#0a2642];
     @apply transition-all duration-300;
   }
 
-  /* Modern card styles */
-  .card {
-    @apply bg-white rounded-xl shadow-sm overflow-hidden;
-    @apply hover:shadow-md;
-    @apply transition-all duration-300;
-  }
-
-  /* Smooth transitions */
-  .transition-standard {
-    @apply transition-all duration-300 ease-in-out;
-  }
-
-  /* Modern form elements */
   .form-input {
-    @apply w-full p-3 rounded-lg border border-gray-300;
+    @apply w-full p-3 rounded border border-gray-300;
     @apply focus:outline-none focus:ring-2 focus:ring-[#00c2ff] focus:border-transparent;
   }
 }
@@ -126,47 +250,25 @@ textarea {
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 210 73% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 73% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 346.8 77.2% 49.8%;
-    --secondary-foreground: 210 40% 98%;
+    --popover-foreground: 210 73% 15%;
+    --primary: 194 100% 50%;
+    --primary-foreground: 210 73% 15%;
+    --secondary: 324 100% 50%;
+    --secondary-foreground: 0 0% 100%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 194 100% 95%;
+    --accent-foreground: 210 73% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --ring: 194 100% 50%;
     --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 346.8 77.2% 49.8%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
   }
 }
 
@@ -175,6 +277,6 @@ textarea {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-white text-[#0a2642];
   }
 }

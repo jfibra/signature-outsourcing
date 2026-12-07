@@ -10,7 +10,17 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-teko)", "system-ui", "sans-serif"],
+      },
       colors: {
+        navy: {
+          DEFAULT: "#0a2642",
+          deep: "#0a1f35",
+          darkest: "#061525",
+          elevated: "#0d3d62",
+        },
         primary: "#00c2ff",
         "primary-dark": "#00a8e6",
         secondary: "#ff0099",
@@ -81,10 +91,26 @@ const config: Config = {
             height: "0",
           },
         },
+        marquee: {
+          "0%": { transform: "translateX(0%)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "marquee-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0%)" },
+        },
+        "spin-slow": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee 32s linear infinite",
+        "marquee-slow": "marquee 48s linear infinite",
+        "marquee-reverse": "marquee-reverse 36s linear infinite",
+        "spin-slow": "spin-slow 18s linear infinite",
       },
     },
   },

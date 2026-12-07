@@ -1,10 +1,28 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ContactForm from "@/components/contact-form"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function AboutUsPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/about-us", {
+    fallback: {
+      title: "About Us — Your Trusted Outsourcing Partner | Signature Outsourcing",
+      description:
+        "Signature Outsourcing, a division of Evo Tech Software Solutions Inc., has been providing tailored Philippine offshoring for construction and engineering firms since 2015.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function AboutUsPage() {
+  const seo = await resolveSeo("/about-us")
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">

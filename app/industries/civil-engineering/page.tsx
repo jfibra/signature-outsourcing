@@ -1,11 +1,29 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { Check } from "lucide-react"
 import ContactForm from "@/components/contact-form"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function CivilEngineeringPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/industries/civil-engineering", {
+    fallback: {
+      title: "Offshore Civil Engineers — Civil Engineering Outsourcing Philippines | Signature Outsourcing",
+      description:
+        "Hire dedicated remote or office-based civil engineers, structural engineers, CAD drafters, and estimators in the Philippines with Signature Outsourcing.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function CivilEngineeringPage() {
+  const seo = await resolveSeo("/industries/civil-engineering")
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">

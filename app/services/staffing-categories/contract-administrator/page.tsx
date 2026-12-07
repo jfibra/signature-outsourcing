@@ -1,10 +1,31 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ContactForm from "@/components/contact-form"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function ContractAdministratorPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/services/staffing-categories/contract-administrator", {
+    context: { role: "Contract Administrators" },
+    fallback: {
+      title: "Offshore Contract Administrators — Construction Contract Management | Signature Outsourcing",
+      description:
+        "Hire experienced construction Contract Administrators in the Philippines to handle subcontractor packages, progress claims, and variations.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function ContractAdministratorPage() {
+  const seo = await resolveSeo("/services/staffing-categories/contract-administrator", {
+    context: { role: "Contract Administrators" },
+  })
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">

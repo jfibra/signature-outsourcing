@@ -1,11 +1,29 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ContactForm from "@/components/contact-form"
 import HowItWorksSection from "@/components/how-it-works"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function HowItWorksPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/how-it-works", {
+    fallback: {
+      title: "How It Works — 4 Simple Steps to Your Offshore Team | Signature Outsourcing",
+      description:
+        "Discover our 4-step process to hire dedicated full-time engineers, drafters, estimators, and construction support staff in the Philippines.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function HowItWorksPage() {
+  const seo = await resolveSeo("/how-it-works")
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">

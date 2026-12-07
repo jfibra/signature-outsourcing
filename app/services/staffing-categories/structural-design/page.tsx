@@ -1,10 +1,31 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ContactForm from "@/components/contact-form"
+import SeoJsonLd from "@/components/seo-json-ld"
+import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
 
-export default function StructuralDesignPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo("/services/staffing-categories/structural-design", {
+    context: { role: "Structural Design Engineers" },
+    fallback: {
+      title: "Offshore Structural Design Engineers Philippines | Signature Outsourcing",
+      description:
+        "Build your structural engineering capacity with dedicated Filipino Structural Design specialists for load calculations, modeling, and compliant designs.",
+    },
+  })
+  return toNextMetadata(seo)
+}
+
+export default async function StructuralDesignPage() {
+  const seo = await resolveSeo("/services/staffing-categories/structural-design", {
+    context: { role: "Structural Design Engineers" },
+  })
+  const jsonLd = getStructuredDataBlocks(seo)
+
   return (
     <main className="overflow-hidden">
+      <SeoJsonLd data={jsonLd} />
       {/* Breadcrumb */}
       <div className="bg-white py-4">
         <div className="max-w-7xl mx-auto px-4">
