@@ -1,17 +1,57 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { Check } from "lucide-react"
+import { CheckCircle2, ArrowUpRight } from "lucide-react"
 import ContactForm from "@/components/contact-form"
+import InnerPageHero from "@/components/inner-page-hero"
+import FaqAccordion, { type FaqItem } from "@/components/faq-accordion"
 import SeoJsonLd from "@/components/seo-json-ld"
-import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
+import {
+  resolveSeo,
+  toNextMetadata,
+  getStructuredDataBlocks,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/mydailykit"
+
+const civilTasks = [
+  "Converting mechanical and architectural drawings to AutoCAD & Revit",
+  "Creating construction blueprints, Civil 3D, and shop drafted drawings",
+  "HVAC & MEP drafting and technical coordination",
+  "Solving complex technical and detailing problems",
+  "Project research, tender documentation, and development",
+  "Geospatial, grading, and cut-and-fill modeling solutions",
+  "Full remote engineering and project office support",
+]
+
+const civilRoles = [
+  { title: "CAD Drafters & Designers", href: "/services/staffing-categories/cad-drafting/" },
+  { title: "Structural Design Engineer", href: "/services/staffing-categories/structural-design/" },
+  { title: "Project Engineer / Coordinator", href: "/services/staffing-categories/project-coordinator/" },
+  { title: "Quantity Surveyor / Estimator", href: "/services/staffing-categories/qs-estimator/" },
+  { title: "Contract Administrator", href: "/services/staffing-categories/contract-administrator/" },
+  { title: "Construction Bookkeeper", href: "/services/staffing-categories/construction-bookkeepers/" },
+]
+
+const civilFaqs: FaqItem[] = [
+  {
+    question: "Why outsource civil engineering and CAD design to the Philippines?",
+    answer:
+      "The Philippines produces thousands of licensed, English-fluent civil engineers and AutoCAD/Revit specialists annually with strong familiarity with Australian, US, and international engineering standards—delivering up to 75% cost savings.",
+  },
+  {
+    question: "Can we hire both a CAD Designer and a Project Engineer together?",
+    answer:
+      "Yes. Many of our construction and engineering clients build pods combining a CAD Designer, Quantity Surveyor, and Project Engineer who collaborate daily with their local senior managers.",
+  },
+]
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await resolveSeo("/industries/civil-engineering", {
     fallback: {
       title: "Offshore Civil Engineers — Civil Engineering Outsourcing Philippines | Signature Outsourcing",
       description:
-        "Hire dedicated remote or office-based civil engineers, structural engineers, CAD drafters, and estimators in the Philippines with Signature Outsourcing.",
+        "Hire dedicated remote or office-based civil engineers, CAD designers, structural engineers, and estimators in the Philippines with Signature Outsourcing.",
     },
   })
   return toNextMetadata(seo)
@@ -19,189 +59,121 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CivilEngineeringPage() {
   const seo = await resolveSeo("/industries/civil-engineering")
-  const jsonLd = getStructuredDataBlocks(seo)
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Industries" },
+    { label: "Civil Engineering" },
+  ]
+  const jsonLd = [
+    ...getStructuredDataBlocks(seo),
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildServiceJsonLd({
+      name: "Offshore Civil Engineering & CAD Outsourcing",
+      description:
+        "Dedicated remote and Cebu office-based civil engineers, CAD drafters, structural designers, and quantity surveyors.",
+      path: "/industries/civil-engineering",
+      serviceType: "Civil Engineering Outsourcing",
+    }),
+    buildFaqJsonLd(civilFaqs),
+  ]
 
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-hidden bg-white">
       <SeoJsonLd data={jsonLd} />
-      {/* Breadcrumb */}
-      <div className="bg-white py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-sm text-gray-500">
-            <Link href="/" className="hover:text-[#00c2ff]">
-              Home
-            </Link>{" "}
-            / <span className="text-gray-700">Industries</span> /{" "}
-            <span className="text-gray-700">Civil Engineering</span>
-          </div>
-        </div>
-      </div>
 
-      {/* Hero Section */}
-      <div className="bg-white py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-8">
-            <div className="lg:w-2/3">
-              <h1 className="text-4xl font-bold text-[#0a2642] mb-2">Offshore Civil Engineers</h1>
-              <h2 className="text-xl text-[#00c2ff] mb-6">Civil Engineering Outsourcing Philippines</h2>
+      <InnerPageHero
+        eyebrowIndex="03"
+        eyebrowLabel="Industry Specialty"
+        title="OFFSHORE CIVIL"
+        titleAccent="ENGINEERS & CAD TEAMS."
+        subtitle="Scalable, cost-effective civil engineering outsourcing in the Philippines—whether you need a single dedicated CAD designer or a full offshore engineering department."
+        breadcrumbs={breadcrumbs}
+        image="/civil-engineer-workspace.png"
+        imageAlt="Offshore civil engineer working on architectural and civil blueprints"
+        badgeText="Civil Engineering & Construction"
+        highlights={["AutoCAD & Civil 3D", "Structural & Estimating", "International Standards", "Save Up To 75%"]}
+        ctaLabel="Build Your Engineering Team"
+        ctaHref="#contact-form"
+      />
 
-              <div className="mb-8">
-                <Image
-                  src="https://outsourced.ph/wp-content/uploads/2019/08/civil-engineer.jpg"
-                  alt="Civil Engineer working on blueprints"
-                  width={800}
-                  height={533}
-                  className="rounded-lg shadow-md w-full"
-                />
-              </div>
-
-              <div className="prose max-w-none">
-                <p className="text-gray-700 mb-6 text-justify">
-                  Whether you have just started planning, need designs for a project you have already started working on
-                  or you're ready to start building all aspects of your construction should be overseen by a
-                  professional civil engineer. Civil engineering is an important aspect of your project but can
-                  sometimes come with quite a large price tag.
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7">
+              <div className="space-y-5 text-slate-600 text-base leading-relaxed mb-10">
+                <p>
+                  Whether you have just started planning, need detailed CAD designs for an active project, or are ready
+                  to scale delivery across multiple sites, every phase of construction benefits from dedicated civil
+                  engineering support. Local hiring, however, often carries steep overhead and long lead times.
                 </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  <strong>Civil engineering outsourcing</strong> could be the scalable, cost effective solution you need
-                  to get your project completed. Whether you need a work-from-home{" "}
-                  <strong>remote civil engineer</strong> or an office-based team of civil engineers look no further than
-                  Outsourced.
-                </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  Your offshore Civil engineering team at Outsourced can help with tasks such as:
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                  <div>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Converting Mechanical and architectural drawings to CAD</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Creating blueprints and drafted drawings</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>HVAC Design</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Solve technical problems</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Project research and development</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Geospatial solutions</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Anything that can be done remotely</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  The different levels of expertise and wide variety of industry areas our team has knowledge in means
-                  Civil engineering outsourcing through the team at Outsourced is the perfect solution for you.
-                </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  We have vast experience hiring offshore civil engineers such as:
-                </p>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                  <div>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Civil Engineering Technician</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Structural Engineer</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Project Engineer</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <div>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Site Engineer</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Civil Engineering Technologist</span>
-                      </li>
-                      <li className="flex items-start">
-                        <Check className="h-5 w-5 text-[#00c2ff] mr-2 mt-0.5" />
-                        <span>Civil Engineer / Estimator</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-
-                <h3 className="text-2xl font-bold text-[#0a2642] mt-12 mb-6">
-                  Benefits of hiring a Civil Engineer in the Philippines
-                </h3>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  Hiring offshore civil engineers in the Philippines offers significant benefits for international
-                  companies, particularly in terms of cost management and efficiency. Filipino engineers are known for
-                  their ability to deliver cost-effective solutions without compromising quality, thanks to their
-                  proficiency in resource optimization. This aspect is crucial for businesses aiming to manage budgets
-                  effectively while maintaining high standards.
-                </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  In project management and execution, Filipino civil engineers excel in handling complex projects and
-                  coordinating with multiple stakeholders, ensuring smooth project execution and improved delivery
-                  timelines. Their familiarity with international engineering standards ensures that projects adhere to
-                  high-quality standards and compliance with relevant regulations, an essential factor for companies
-                  operating globally.
-                </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  By hiring a dedicated offshore Civil engineer with Outsourced you will eliminate a number of the
-                  overheads that can sometimes drive up the price of hiring a traditional civil engineer locally. This
-                  makes engineering outsourcing a cost effective solution.
-                </p>
-
-                <p className="text-gray-700 mb-6 text-justify">
-                  If you would like to hire an offshore civil engineer or project engineer in the Philippines simply
-                  <strong>
-                    {" "}
-                    <Link href="/contact-us/" className="text-[#00c2ff] hover:underline">
-                      Contact us
-                    </Link>
-                  </strong>{" "}
-                  today to find out more.
+                <p>
+                  <strong className="text-[#0a2642]">Civil engineering outsourcing</strong> with Signature Outsourcing
+                  gives you a scalable, cost-effective solution—whether you need a remote civil engineer or an
+                  office-based engineering pod in Cebu I.T. Park.
                 </p>
               </div>
+
+              {/* Tasks Grid */}
+              <h2 className="font-display text-4xl uppercase font-semibold text-[#0a2642] leading-none mb-5">
+                Core Capabilities Your Offshore Team Delivers
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-12">
+                {civilTasks.map((task) => (
+                  <div
+                    key={task}
+                    className="flex items-start gap-3 p-4 rounded-md bg-[#f4f8fb] border border-slate-200"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-[#00c2ff] shrink-0 mt-0.5" />
+                    <span className="text-sm text-[#0a2642] font-medium">{task}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Linked Roles Grid */}
+              <h2 className="font-display text-4xl uppercase font-semibold text-[#0a2642] leading-none mb-5">
+                Specialized Roles We Recruit
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-12">
+                {civilRoles.map((role) => (
+                  <Link
+                    key={role.href}
+                    href={role.href}
+                    className="group flex items-center justify-between p-4 rounded-md bg-[#061526] hover:bg-[#0a2642] text-white border border-white/10 hover:border-[#00c2ff] transition-all"
+                  >
+                    <span className="font-display text-2xl uppercase tracking-wide group-hover:text-[#00c2ff] transition-colors">
+                      {role.title}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-[#00c2ff] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Benefits */}
+              <h2 className="font-display text-4xl uppercase font-semibold text-[#0a2642] leading-none mb-4">
+                Benefits of Hiring Civil Engineers in the Philippines
+              </h2>
+              <div className="space-y-4 text-slate-600 text-base leading-relaxed mb-8">
+                <p>
+                  Hiring offshore civil engineers in the Philippines offers major advantages in cost control and
+                  delivery speed. Filipino engineers are widely recognized for resource optimization and maintaining
+                  high drafting and engineering accuracy under tight construction schedules.
+                </p>
+                <p>
+                  Their strong familiarity with international engineering codes and software suites ensures smooth
+                  coordination with your local project managers, architects, and site teams—without the overhead of
+                  traditional local hiring.
+                </p>
+              </div>
+
+              <FaqAccordion items={civilFaqs} />
             </div>
 
-            <div className="lg:w-1/3">
+            <div id="contact-form" className="lg:col-span-5 lg:sticky lg:top-28" tabIndex={-1}>
               <ContactForm />
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   )
 }

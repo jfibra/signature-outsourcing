@@ -18,43 +18,47 @@ import ScrollToTopLink from "./scroll-to-top-link"
 const positions = [
   {
     number: "01",
+    title: "CAD Design & Drafters",
+    subtitle: "Primary Service • AutoCAD, Revit & BIM",
+    image: "/CAD Drafters & Designers.jpg",
+    icon: Compass,
+    featured: true,
+    description:
+      "Our flagship service: precision architectural, civil, structural, and MEP drafting using AutoCAD, Civil 3D, and Revit aligned to your local drawing standards.",
+    skills: ["AutoCAD 2D/3D", "Revit / BIM", "Civil 3D & Shop Drawings"],
+    url: "/services/staffing-categories/cad-drafting/",
+  },
+  {
+    number: "02",
     title: "Project Engineers",
     subtitle: "Civil Engineering Project Management",
     image: "/civil-engineer-workspace.png",
     icon: HardHat,
+    featured: false,
     description:
       "Free up your local Site Engineers and Project Managers from daily office coordination, scheduling, RFIs, and progress tracking.",
     skills: ["Project Scheduling", "RFI & Submittals", "Site Coordination"],
     url: "/services/staffing-categories/project-coordinator/",
   },
   {
-    number: "02",
+    number: "03",
     title: "Quantity Surveyors",
     subtitle: "QS Engineers & Estimators",
-    image: "/data-analysis-overview.png",
+    image: "/photos/quantity-surveyor.jpg",
     icon: Calculator,
+    featured: false,
     description:
       "Accurate take-offs, BOQs, cost planning, and tender estimating delivered by experienced Filipino Quantity Surveyors.",
     skills: ["CostX / Bluebeam", "BOQ & Take-offs", "Tender Estimating"],
     url: "/services/staffing-categories/qs-estimator/",
   },
   {
-    number: "03",
-    title: "CAD Drafters & Designers",
-    subtitle: "AutoCAD & BIM Specialists",
-    image: "/CAD Drafters & Designers.jpg",
-    icon: Compass,
-    description:
-      "Precision architectural, civil, and MEP drafting using AutoCAD, Civil 3D, and Revit aligned to your local drawing standards.",
-    skills: ["AutoCAD", "Revit / BIM", "Shop Drawings"],
-    url: "/services/staffing-categories/cad-drafting/",
-  },
-  {
     number: "04",
     title: "Contract Administration",
     subtitle: "Commercial & Claims Specialists",
-    image: "/business-meeting.png",
+    image: "/photos/contract-administrator.jpg",
     icon: FileSpreadsheet,
+    featured: false,
     description:
       "Manage subcontractor packages, variations, progress claims, and compliance documentation with zero bottlenecks.",
     skills: ["Progress Claims", "Subcontracts", "Variations & Procurement"],
@@ -64,8 +68,9 @@ const positions = [
     number: "05",
     title: "Structural Design",
     subtitle: "Structural Engineering Specialists",
-    image: "/collaborative-climb.png",
+    image: "/photos/structural-design.jpg",
     icon: Building2,
+    featured: false,
     description:
       "Qualified structural engineers supporting steel, concrete, and timber design calculations, modeling, and detailing.",
     skills: ["Structural Analysis", "Steel & Concrete", "Code Compliance"],
@@ -77,6 +82,7 @@ const positions = [
     subtitle: "Financial Management & Job Costing",
     image: "/Construction Bookkeepers.jpg",
     icon: BookOpenCheck,
+    featured: false,
     description:
       "Dedicated construction accounting specialists skilled in job costing, AP/AR, payroll reconciliation, and WIP reporting.",
     skills: ["Xero / QuickBooks", "Job Costing", "AP / AR & Payroll"],
@@ -85,14 +91,16 @@ const positions = [
 ]
 
 const marqueeItems = [
+  "CAD DESIGN & DRAFTING",
+  "AUTOCAD 2D & 3D",
+  "REVIT & BIM MODELING",
+  "CIVIL 3D DRAFTING",
   "PROJECT ENGINEERS",
   "QUANTITY SURVEYORS",
-  "CAD DRAFTERS & DESIGNERS",
   "CONTRACT ADMINISTRATION",
   "STRUCTURAL DESIGN",
   "CONSTRUCTION BOOKKEEPERS",
   "CIVIL ENGINEERING",
-  "BIM & REVIT MODELING",
   "COST ESTIMATING",
   "TENDER PREPARATION",
 ]
@@ -134,7 +142,11 @@ export default function StaffingPositionsSection() {
                 initial={{ opacity: 0, y: 32 }}
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className="group relative h-[430px] rounded-md overflow-hidden border border-white/15 hover:border-[#00c2ff] transition-all duration-500 bg-[#0a2642] shadow-2xl"
+                className={`group relative h-[430px] rounded-md overflow-hidden border transition-all duration-500 bg-[#0a2642] shadow-2xl ${
+                  pos.featured
+                    ? "border-[#00c2ff] ring-1 ring-[#00c2ff]/40"
+                    : "border-white/15 hover:border-[#00c2ff]"
+                }`}
               >
                 {/* Full-Bleed Card Image with Smooth Hover Zoom */}
                 <Image
@@ -149,9 +161,16 @@ export default function StaffingPositionsSection() {
 
                 {/* Top Row: Number Badge + Icon Tile */}
                 <div className="absolute top-5 left-5 right-5 flex items-center justify-between z-10">
-                  <span className="font-display text-3xl font-semibold text-white/80 bg-[#061526]/70 backdrop-blur-sm border border-white/15 px-3 py-0.5 rounded-sm leading-none">
-                    {pos.number}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-3xl font-semibold text-white/80 bg-[#061526]/70 backdrop-blur-sm border border-white/15 px-3 py-0.5 rounded-sm leading-none">
+                      {pos.number}
+                    </span>
+                    {pos.featured && (
+                      <span className="px-2.5 py-1 rounded-sm bg-[#ff0099] text-white text-[10px] font-bold uppercase tracking-[0.18em] leading-none shadow-md">
+                        Primary Service
+                      </span>
+                    )}
+                  </div>
                   <div className="w-12 h-12 rounded-sm bg-[#00c2ff] text-[#061526] group-hover:bg-[#ff0099] group-hover:text-white flex items-center justify-center shadow-lg transition-all duration-300 group-hover:rotate-3">
                     <Icon className="w-6 h-6" />
                   </div>

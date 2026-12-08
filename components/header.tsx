@@ -8,6 +8,11 @@ import ScrollToTopLink from "./scroll-to-top-link"
 
 const positions = [
   {
+    title: "CAD Design & Drafters",
+    tag: "Primary Service • AutoCAD & BIM",
+    url: "/services/staffing-categories/cad-drafting/",
+  },
+  {
     title: "Project Engineers",
     tag: "Site & Office Coordination",
     url: "/services/staffing-categories/project-coordinator/",
@@ -16,11 +21,6 @@ const positions = [
     title: "Quantity Surveyors",
     tag: "Cost & Estimating",
     url: "/services/staffing-categories/qs-estimator/",
-  },
-  {
-    title: "CAD Drafters & Designers",
-    tag: "AutoCAD & Revit",
-    url: "/services/staffing-categories/cad-drafting/",
   },
   {
     title: "Contract Administration",
@@ -134,7 +134,15 @@ export default function Header() {
 
             {/* Tier 2: Main Navigation Row */}
             <div className="flex items-center justify-end lg:justify-between px-4 md:px-6 py-3 lg:py-3">
-              <nav className="hidden lg:flex items-center gap-8">
+              <nav className="hidden lg:flex items-center gap-7">
+                <ScrollToTopLink
+                  href="/services/staffing-categories/cad-drafting/"
+                  className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#00c2ff] hover:text-white transition-colors py-1"
+                >
+                  <span className="w-2 h-2 rounded-full bg-[#ff0099]" />
+                  <span>CAD Design</span>
+                </ScrollToTopLink>
+
                 <ScrollToTopLink
                   href="/"
                   className="text-sm font-medium uppercase tracking-wider text-white/90 hover:text-[#00c2ff] transition-colors py-1"

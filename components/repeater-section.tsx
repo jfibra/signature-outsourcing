@@ -15,7 +15,7 @@ import ScrollToTopLink from "./scroll-to-top-link"
 const advantages = [
   {
     index: "01",
-    image: "/civil-enginner-piggy-bank-featured-transparent.png",
+    image: "/photos/quantity-surveyor.jpg",
     subHeading: "Reduce Costs",
     heading: "Save up to 75%",
     accentWord: "75%",
@@ -26,7 +26,7 @@ const advantages = [
   },
   {
     index: "02",
-    image: "/engineer-basketball-transparent2.png",
+    image: "/photos/engineering-team.jpg",
     subHeading: "Scale Quickly",
     heading: "Access to Superior Talent",
     accentWord: "Talent",
@@ -37,7 +37,7 @@ const advantages = [
   },
   {
     index: "03",
-    image: "/engineer-island-transparent2.png",
+    image: "/CAD Drafters & Designers.jpg",
     subHeading: "Increased Efficiency",
     heading: "Dedicated Offshore Staff",
     accentWord: "Staff",
@@ -72,11 +72,12 @@ export default function RepeaterSection() {
         >
           <SectionEyebrow index="01" label="About Signature Outsourcing" />
           <h2 className="font-display font-semibold uppercase tracking-[-0.01em] text-[2.75rem] sm:text-[3.75rem] lg:text-[4.6rem] leading-[0.88] text-[#0a2642]">
-            WE BUILD MORE{" "}
+            WE DELIVER DEDICATED{" "}
+            <span className="text-[#00c2ff]">CAD DESIGN &amp; DRAFTING</span>{" "}
             <span className="text-slate-400">
-              THAN OFFSHORE TEAMS — WE SHAPE DEDICATED ENGINEERING EXCELLENCE, SCALABLE CAPACITY, AND
+              ALONGSIDE FULL-TIME OFFSHORE ENGINEERING TEAMS BUILT FOR
             </span>{" "}
-            <span className="text-[#00c2ff]">LASTING PARTNERSHIPS FOR CONSTRUCTION LEADERS.</span>
+            CONSTRUCTION LEADERS.
           </h2>
         </motion.div>
 
@@ -254,21 +255,21 @@ export default function RepeaterSection() {
                 {/* Top Cyan/Magenta Progress Bar */}
                 <div className="h-1 w-full bg-slate-100 group-hover:bg-gradient-to-r group-hover:from-[#00c2ff] group-hover:to-[#ff0099] transition-all duration-500" />
 
-                {/* Illustration Stage */}
-                <div className="relative h-64 bg-[#f4f8fb] group-hover:bg-[#0a2642] transition-colors duration-500 flex items-center justify-center p-6 overflow-hidden">
-                  <span className="absolute top-4 left-5 font-display text-5xl font-semibold text-slate-200 group-hover:text-[#00c2ff]/25 transition-colors duration-500 leading-none select-none">
-                    {item.index}
-                  </span>
-                  <span className="absolute top-5 right-5 text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-sm bg-white/90 text-[#0a2642] group-hover:bg-[#00c2ff] group-hover:text-[#061526] transition-colors duration-300">
-                    {item.subHeading}
-                  </span>
+                {/* Editorial Photography Stage */}
+                <div className="relative h-60 bg-[#061526] overflow-hidden">
                   <Image
                     src={item.image}
                     alt={item.heading}
-                    width={240}
-                    height={240}
-                    className="object-contain max-h-48 w-auto relative z-10 transition-transform duration-500 ease-arch group-hover:scale-110 group-hover:-translate-y-1"
+                    fill
+                    className="object-cover transition-transform duration-700 ease-arch group-hover:scale-110"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#061526]/75 via-[#061526]/20 to-transparent" />
+                  <span className="absolute top-4 left-4 z-10 font-display text-3xl font-semibold text-white bg-[#061526]/75 backdrop-blur-sm border border-white/15 px-3 py-0.5 rounded-sm leading-none select-none">
+                    {item.index}
+                  </span>
+                  <span className="absolute top-4 right-4 z-10 text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-sm bg-[#00c2ff] text-[#061526] shadow-md">
+                    {item.subHeading}
+                  </span>
                 </div>
 
                 {/* Content + Hover-Reveal Highlights */}

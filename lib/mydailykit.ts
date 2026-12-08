@@ -334,6 +334,59 @@ export function buildOrganizationJsonLd(seo: MyDailyKitSeo): Record<string, unkn
   }
 }
 
+export function buildFaqJsonLd(items: Array<{ question: string; answer: string }>): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  }
+}
+
+export function buildServiceJsonLd(params: {
+  name: string
+  description: string
+  path: string
+  serviceType: string
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: params.name,
+    description: params.description,
+    serviceType: params.serviceType,
+    url: `${MYDAILYKIT_SITE_URL}${params.path}`,
+    areaServed: ["Australia", "United States", "United Kingdom", "New Zealand", "Canada", "Singapore"],
+    provider: {
+      "@type": "Organization",
+      name: "Signature Outsourcing",
+      url: MYDAILYKIT_SITE_URL,
+      logo: MYDAILYKIT_ASSETS.logo,
+    },
+  }
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ label: string; href?: string }>,
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      ...(item.href ? { item: `${MYDAILYKIT_SITE_URL}${item.href}` } : {}),
+    })),
+  }
+}
+
 export async function fetchSitemapEntries(): Promise<{
   baseUrl: string
   urls: SitemapApiEntry[]

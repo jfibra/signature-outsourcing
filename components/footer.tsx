@@ -42,9 +42,9 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   const staffingRoles = [
+    { title: "CAD Design & Drafters (Primary)", url: "/services/staffing-categories/cad-drafting/" },
     { title: "Project Engineers", url: "/services/staffing-categories/project-coordinator/" },
     { title: "Quantity Surveyors", url: "/services/staffing-categories/qs-estimator/" },
-    { title: "CAD Drafters & Designers", url: "/services/staffing-categories/cad-drafting/" },
     { title: "Contract Administration", url: "/services/staffing-categories/contract-administrator/" },
     { title: "Structural Design", url: "/services/staffing-categories/structural-design/" },
     { title: "Construction Bookkeepers", url: "/services/staffing-categories/construction-bookkeepers/" },

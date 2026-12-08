@@ -1,9 +1,39 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
+import { CheckCircle2 } from "lucide-react"
 import ContactForm from "@/components/contact-form"
+import InnerPageHero from "@/components/inner-page-hero"
+import FaqAccordion, { type FaqItem } from "@/components/faq-accordion"
 import SeoJsonLd from "@/components/seo-json-ld"
-import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
+import {
+  resolveSeo,
+  toNextMetadata,
+  getStructuredDataBlocks,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/mydailykit"
+
+const tasks = [
+  "Project planning, scheduling & milestone coordination",
+  "Cost estimation support & RFQ comparisons",
+  "Site diaries archiving & timely Notice of Delays (NODs)",
+  "Material delivery coordination & supplier follow-ups",
+  "RFI, submittal & QA/QC documentation management",
+  "Forwarding site hours to payroll & progress reporting",
+]
+
+const faqs: FaqItem[] = [
+  {
+    question: "How does an offshore Project Engineer help retain our local Site Engineers?",
+    answer:
+      "By offloading time-consuming office administration—such as site diaries, RFQs, NODs, submittals, and payroll hour tracking—your local engineers stay focused on high-value site leadership without burning out.",
+  },
+  {
+    question: "What software tools do your Project Engineers work with?",
+    answer:
+      "Our Project Engineers work fluently with Procore, MS Project, Primavera P6, Aconex, Bluebeam Revu, AutoCAD, and Excel-based project trackers.",
+  },
+]
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await resolveSeo("/services/staffing-categories/project-coordinator", {
@@ -21,70 +51,86 @@ export default async function ProjectEngineersPage() {
   const seo = await resolveSeo("/services/staffing-categories/project-coordinator", {
     context: { role: "Project Engineers" },
   })
-  const jsonLd = getStructuredDataBlocks(seo)
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Positions" },
+    { label: "Project Engineers" },
+  ]
+  const jsonLd = [
+    ...getStructuredDataBlocks(seo),
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildServiceJsonLd({
+      name: "Offshore Project Engineers & Coordinators",
+      description:
+        "Dedicated full-time Filipino Project Engineers handling scheduling, RFIs, submittals, material coordination, and project administration.",
+      path: "/services/staffing-categories/project-coordinator",
+      serviceType: "Project Engineering Outsourcing",
+    }),
+    buildFaqJsonLd(faqs),
+  ]
 
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-hidden bg-white">
       <SeoJsonLd data={jsonLd} />
-      {/* Breadcrumb */}
-      <div className="bg-white py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-sm text-gray-500">
-            <Link href="/" className="hover:text-[#00c2ff]">
-              Home
-            </Link>{" "}
-            / <span className="text-gray-700">Staffing Categories</span> /{" "}
-            <span className="text-gray-700">Project Engineers</span>
+
+      <InnerPageHero
+        eyebrowIndex="02"
+        eyebrowLabel="Civil Engineering Project Management"
+        title="OFFSHORE PROJECT"
+        titleAccent="ENGINEERS & COORDINATORS."
+        subtitle="Free up your local Site Engineers and Project Managers from daily office administration while saving up to 75% with dedicated Filipino civil engineers."
+        breadcrumbs={breadcrumbs}
+        image="/civil-engineer-workspace.png"
+        imageAlt="Dedicated offshore Project Engineer reviewing construction schedules"
+        badgeText="Site & Office Coordination"
+        highlights={["Project Scheduling", "RFIs & Submittals", "Site Diaries & NODs", "RFQ Coordination"]}
+        ctaLabel="Hire Project Engineers"
+        ctaHref="#contact-form"
+      />
+
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7">
+              <div className="space-y-5 text-slate-600 text-base leading-relaxed mb-10">
+                <p>
+                  Many tasks that Project Managers, Project Engineers, and Site Engineers perform in the office can be
+                  seamlessly handled by dedicated professionals at Signature Outsourcing Solutions—including Project
+                  Planning, Cost Estimation support, Scheduling &amp; Coordination, Resource Allocation, and
+                  Documentation &amp; Reporting.
+                </p>
+                <p>
+                  By freeing up your local Site Engineers and Project Managers from mundane office tasks, they gain more
+                  capacity to manage multiple sites and maintain higher delivery standards. Critical admin like
+                  archiving site diaries, timely NODs, forwarding site hours to payroll, coordinating material
+                  deliveries, and sorting RFQs gets done on time—helping you boost efficiency and retain your local
+                  engineers.
+                </p>
+              </div>
+
+              <div className="p-7 rounded-md bg-[#061526] text-white border-t-4 border-t-[#00c2ff] mb-8">
+                <h2 className="font-display text-3xl uppercase font-semibold text-white mb-5">
+                  Office Tasks Your Offshore Project Engineer Handles
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {tasks.map((task) => (
+                    <div key={task} className="flex items-start gap-2.5 text-sm text-slate-200">
+                      <CheckCircle2 className="w-4 h-4 text-[#00c2ff] shrink-0 mt-0.5" />
+                      <span>{task}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <FaqAccordion title="Project Engineer Outsourcing FAQs" items={faqs} />
+            </div>
+
+            <div id="contact-form" className="lg:col-span-5 lg:sticky lg:top-28" tabIndex={-1}>
+              <ContactForm />
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="bg-white py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl font-bold text-[#0a2642] mb-2">Project Engineers</h1>
-          <h2 className="text-xl text-[#00c2ff] mb-6">Civil Engineering Project Management from the Philippines</h2>
-
-          <div className="mb-8">
-            <Image
-              src="https://img.freepik.com/premium-photo/group-people-working-table_1048944-916865.jpg?ga=GA1.1.1085061816.1743815774&semt=ais_hybrid&w=740"
-              alt="Project Engineers collaborating on a project"
-              width={800}
-              height={500}
-              className="rounded-lg shadow-md w-full"
-            />
-          </div>
-
-          <div className="prose max-w-none mb-12">
-            <p className="text-gray-700 mb-6 text-justify">
-              Many tasks that Project Managers, Project Engineers and/or Site Engineers do, can be outsourced to The
-              Philippines. All the tasks that your Civil Engineers perform in the office can be done by professionals at
-              Signature Outsourcing Solutions. This includes: Project Planning, Cost Estimation, Scheduling &
-              Coordination, Resource Allocation, and Documentation & Reporting.
-            </p>
-
-            <p className="text-gray-700 mb-6 text-justify">
-              By freeing up your local Site Engineers and Project Managers from mundane office tasks, it provides them
-              with more available time. This enables them to manage multiple sites or maintain more focus and higher
-              standards on an important project. Things archiving site diaries, timely NODs or forwarding site hours to
-              payroll often get overlooked or done at the last minute. Coordinating material deliveries and sorting
-              through RFQs often take time and focus that is hard to come by when on site. Having a Filipino engineer
-              handling these tasks will help your company become more efficient. Thanks to the extra support they are
-              receiving, it will also help you retain your local engineers.
-            </p>
-
-            <p className="text-gray-700 mb-6 font-bold text-xl text-justify">
-              Do you want to save up to 75% off your current costs? Are interested hiring Project Engineers from the
-              Philippines? Please fill out the form below.
-            </p>
-          </div>
-
-          {/* Contact Form */}
-          <div className="max-w-3xl mx-auto">
-            <ContactForm />
-          </div>
-        </div>
-      </div>
+      </section>
     </main>
   )
 }

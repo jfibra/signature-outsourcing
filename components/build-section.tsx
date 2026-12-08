@@ -72,13 +72,12 @@ export default function BuildSection() {
             </div>
 
             <div className="pt-4 hidden sm:flex items-center gap-6">
-              <div className="relative w-32 h-32 rounded-md bg-white/25 backdrop-blur-sm border border-white/40 p-3 flex items-center justify-center shadow-lg">
+              <div className="relative w-40 h-28 rounded-md overflow-hidden border-2 border-white/50 shadow-lg shrink-0">
                 <Image
-                  src="/team-collaboration.png"
-                  alt="Signature Outsourcing team collaboration"
-                  width={110}
-                  height={110}
-                  className="object-contain"
+                  src="/photos/engineering-team.jpg"
+                  alt="Signature Outsourcing engineering team in Cebu"
+                  fill
+                  className="object-cover"
                 />
               </div>
               <div className="space-y-1">

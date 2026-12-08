@@ -1,9 +1,39 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
+import { CheckCircle2, Info } from "lucide-react"
 import ContactForm from "@/components/contact-form"
+import InnerPageHero from "@/components/inner-page-hero"
+import FaqAccordion, { type FaqItem } from "@/components/faq-accordion"
 import SeoJsonLd from "@/components/seo-json-ld"
-import { resolveSeo, toNextMetadata, getStructuredDataBlocks } from "@/lib/mydailykit"
+import {
+  resolveSeo,
+  toNextMetadata,
+  getStructuredDataBlocks,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/mydailykit"
+
+const tools = [
+  "AutoCAD & Civil 3D",
+  "Revit (BIM Structural)",
+  "SAP2000 & ETABS",
+  "STAAD.Pro",
+  "Tekla Structures (Steel & Concrete)",
+  "Load Calculations & Structural Detailing",
+]
+
+const faqs: FaqItem[] = [
+  {
+    question: "How does local design certification work with offshore Structural Engineers?",
+    answer:
+      "Our Structural Engineers are licensed in the Philippines and produce full analysis, calculations, and 3D/BIM models that your locally registered engineer reviews and certifies—delivering dramatic cost and time savings even with local sign-off.",
+  },
+  {
+    question: "Which structural analysis and detailing platforms do they use?",
+    answer:
+      "Most candidates are proficient in AutoCAD, Revit, SAP2000, ETABS, STAAD.Pro, Tekla Structures, and Civil 3D across steel, concrete, and timber structures.",
+  },
+]
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await resolveSeo("/services/staffing-categories/structural-design", {
@@ -21,72 +51,94 @@ export default async function StructuralDesignPage() {
   const seo = await resolveSeo("/services/staffing-categories/structural-design", {
     context: { role: "Structural Design Engineers" },
   })
-  const jsonLd = getStructuredDataBlocks(seo)
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Positions" },
+    { label: "Structural Design" },
+  ]
+  const jsonLd = [
+    ...getStructuredDataBlocks(seo),
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildServiceJsonLd({
+      name: "Offshore Structural Design Engineers",
+      description:
+        "Dedicated Filipino Structural Engineers supporting steel, concrete, and timber design, ETABS/SAP2000/STAAD.Pro analysis, and Tekla/Revit modeling.",
+      path: "/services/staffing-categories/structural-design",
+      serviceType: "Structural Engineering Outsourcing",
+    }),
+    buildFaqJsonLd(faqs),
+  ]
 
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-hidden bg-white">
       <SeoJsonLd data={jsonLd} />
-      {/* Breadcrumb */}
-      <div className="bg-white py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-sm text-gray-500">
-            <Link href="/" className="hover:text-[#00c2ff]">
-              Home
-            </Link>{" "}
-            / <span className="text-gray-700">Staffing Categories</span> /{" "}
-            <span className="text-gray-700">Structural Design</span>
+
+      <InnerPageHero
+        eyebrowIndex="05"
+        eyebrowLabel="Structural Engineering Specialists"
+        title="OFFSHORE STRUCTURAL"
+        titleAccent="DESIGN ENGINEERS."
+        subtitle="Scale your structural analysis, modeling, and detailing capacity with degree-qualified Filipino engineers—at up to 75% lower cost."
+        breadcrumbs={breadcrumbs}
+        image="/photos/structural-design.jpg"
+        imageAlt="Structural Design Engineer examining 3D steel and concrete structural frame model"
+        badgeText="Steel, Concrete & Timber Design"
+        highlights={["ETABS & SAP2000", "STAAD.Pro", "Tekla Structures", "Revit & AutoCAD"]}
+        ctaLabel="Hire Structural Engineers"
+        ctaHref="#contact-form"
+      />
+
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7">
+              <div className="space-y-5 text-slate-600 text-base leading-relaxed mb-10">
+                <p>
+                  Whether you need structural design or detailed finite-element analysis, building offshore capacity in
+                  the Philippines delivers substantial cost and turnaround advantages. Our structural engineers support
+                  design development, material selection, simulations, and close collaboration with your architects and
+                  contractors.
+                </p>
+                <p>
+                  Most engineers are proficient in essential platforms including AutoCAD for drafting, Revit for BIM,
+                  SAP2000 and ETABS for structural analysis, STAAD.Pro for design, Tekla Structures for steel and
+                  concrete detailing, and Civil 3D for civil infrastructure projects.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+                {tools.map((tool) => (
+                  <div
+                    key={tool}
+                    className="flex items-center gap-3 p-4 rounded-md bg-[#f4f8fb] border border-slate-200"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#00c2ff] shrink-0" />
+                    <span className="text-sm font-semibold text-[#0a2642]">{tool}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Transparent Certification Note */}
+              <div className="p-6 rounded-md bg-[#061526] text-white border-l-4 border-l-[#00c2ff] mb-8">
+                <div className="flex items-start gap-3">
+                  <Info className="w-5 h-5 text-[#00c2ff] shrink-0 mt-0.5" />
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    <strong className="text-white">Local Certification Note:</strong> Because our engineers are licensed
+                    in the Philippines, final designs are reviewed and certified by your locally licensed engineer. Even
+                    with that review step, clients consistently realize substantial time and cost savings.
+                  </p>
+                </div>
+              </div>
+
+              <FaqAccordion title="Structural Design Outsourcing FAQs" items={faqs} />
+            </div>
+
+            <div id="contact-form" className="lg:col-span-5 lg:sticky lg:top-28" tabIndex={-1}>
+              <ContactForm />
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="bg-white py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-4xl font-bold text-[#0a2642] mb-2">Structural Design</h1>
-          <h2 className="text-xl text-[#00c2ff] mb-6">Structural Engineering Specialists from the Philippines</h2>
-
-          <div className="mb-8">
-            <Image
-              src="https://img.freepik.com/premium-photo/business-people-discussing-blueprint-desktop-computer_1048944-14143490.jpg?ga=GA1.1.1085061816.1743815774&semt=ais_hybrid&w=740"
-              alt="Structural engineers discussing blueprint on desktop computer"
-              width={800}
-              height={500}
-              className="rounded-lg shadow-md w-full"
-            />
-          </div>
-
-          <div className="prose max-w-none mb-12">
-            <p className="text-gray-700 mb-6 text-justify">
-              Whether it's design or analysis, it can be done more cost-effectively in the Philippines. Our structural
-              engineers can help you design, select appropriate materials, run simulations, and collaborate with
-              architects and contractors.
-            </p>
-
-            <p className="text-gray-700 mb-6 text-justify">
-              Most engineers are proficient in essential programs like AutoCAD for drafting and Revit for Building
-              Information Modeling (BIM). Many use SAP2000 and ETABS for structural analysis, STAAD.Pro for designing
-              various structures, Tekla Structures for modeling steel and concrete elements, and Civil 3D for civil
-              engineering projects.
-            </p>
-
-            <p className="text-gray-700 mb-6 text-justify">
-              If they are producing designs, though, keep in mind that they are licensed in the Philippines. You will
-              need to have their designs assessed and certified in your country. Even with the additional review
-              process, most of our customers still find the incredible savings well worth it.
-            </p>
-
-            <p className="text-gray-700 mb-6 font-bold text-xl text-justify">
-              Do you want to save up to 75% off your current costs? Are interested hiring Structural Engineers from the
-              Philippines? Please fill out the form below.
-            </p>
-          </div>
-
-          {/* Contact Form */}
-          <div className="max-w-3xl mx-auto">
-            <ContactForm />
-          </div>
-        </div>
-      </div>
+      </section>
     </main>
   )
 }

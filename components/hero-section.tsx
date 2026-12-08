@@ -7,9 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsRight,
+  Compass,
   TrendingDown,
   Award,
-  ShieldCheck,
   Users,
   ArrowUpRight,
 } from "lucide-react"
@@ -19,29 +19,33 @@ import { RulerDivider } from "./architectural-ui"
 const heroSlides = [
   {
     index: "01",
-    badge: "Offshore Engineering & Construction",
-    titleLine1: "BUILD REMOTE &",
-    titleLine2: "OFFSHORE TEAMS",
+    badge: "Primary Service • CAD Design & Drafting",
+    titleLine1: "OFFSHORE CAD",
+    titleLine2: "DESIGN & DRAFTING",
     titleAccent: "IN THE PHILIPPINES.",
     description:
-      "Signature Outsourcing provides the best remote staff offshoring and offshore staff outsourcing services. We help you hire and retain the top 1% of talent in the Philippines.",
-    image: "/hero-section-transparent.png",
-    ctaLabel: "Start Building Your Team",
-    ctaHref: "/about-us",
-    ctaFocusId: "contact-form",
+      "Scale your architectural, civil, structural, and MEP drafting output with dedicated Filipino CAD Designers, AutoCAD Drafters, and Revit/BIM Specialists—saving up to 75% on staffing costs.",
+    image: "/CAD Drafters & Designers.jpg",
+    isPhoto: true,
+    photoTag: "AutoCAD 2D/3D • Revit • Civil 3D • BIM",
+    ctaLabel: "Hire CAD Designers",
+    ctaHref: "/services/staffing-categories/cad-drafting/",
+    ctaFocusId: undefined,
   },
   {
     index: "02",
-    badge: "Cost-Efficient Scaling",
-    titleLine1: "SAVE UP TO 75%",
-    titleLine2: "ON DEDICATED",
-    titleAccent: "TECHNICAL STAFF.",
+    badge: "Offshore Engineering & Construction",
+    titleLine1: "BUILD REMOTE &",
+    titleLine2: "OFFSHORE TEAMS",
+    titleAccent: "SAVE UP TO 75%.",
     description:
-      "Scale your civil engineering, estimating, CAD drafting, and project administration capacity quickly without local recruitment overhead or office setup costs.",
-    image: "/civil-enginner-piggy-bank-featured-transparent.png",
-    ctaLabel: "Explore How It Works",
-    ctaHref: "/how-it-works",
-    ctaFocusId: undefined,
+      "Signature Outsourcing helps you hire and retain the top 1% of talent in the Philippines across CAD Design, Quantity Surveying, Project Engineering, Structural Design, and Construction Support.",
+    image: "/photos/engineering-team.jpg",
+    isPhoto: true,
+    photoTag: "Cebu I.T. Park • Dedicated Engineering Teams",
+    ctaLabel: "Start Building Your Team",
+    ctaHref: "/about-us",
+    ctaFocusId: "contact-form",
   },
   {
     index: "03",
@@ -50,42 +54,44 @@ const heroSlides = [
     titleLine2: "SPECIALISTS WHO",
     titleAccent: "REPORT DAILY.",
     description:
-      "Your offshore team works your exact local timezone, integrates into your workflows, and is backed by our Cebu I.T. Park HR, IT, and operations management.",
-    image: "/engineer-basketball-transparent2.png",
-    ctaLabel: "View Civil Engineering",
-    ctaHref: "/industries/civil-engineering",
+      "Your offshore CAD designers and engineering staff work your exact local timezone, integrate into your workflows, and are backed by our Cebu I.T. Park HR, IT, and operations management.",
+    image: "/photos/structural-design.jpg",
+    isPhoto: true,
+    photoTag: "Your Hours • Direct Daily Reporting",
+    ctaLabel: "Explore How It Works",
+    ctaHref: "/how-it-works",
     ctaFocusId: undefined,
   },
 ]
 
 const coreValues = [
   {
+    icon: Compass,
+    title: "CAD Design & BIM",
+    short: "Our flagship service: dedicated AutoCAD, Revit, Civil 3D, and shop drawing specialists.",
+    reveal: "Precision 2D/3D drafting, architectural & structural plans, MEP coordination, and BIM modeling aligned to your standards.",
+    href: "/services/staffing-categories/cad-drafting/",
+  },
+  {
     icon: TrendingDown,
     title: "Save Up To 75%",
     short: "Dramatically reduce hiring and operational overhead compared to local staffing.",
-    reveal: "Transparent flat monthly pricing covering payroll, workstation, enterprise IT, and office management.",
+    reveal: "Transparent flat monthly pricing covering payroll, CAD workstation, enterprise IT, and office management.",
     href: "/how-it-works",
   },
   {
     icon: Award,
     title: "Top 1% Talent",
-    short: "AI-enhanced recruitment & technical vetting for civil and construction roles.",
-    reveal: "Every candidate is screened for AutoCAD, Revit, CostX, and international engineering standards.",
+    short: "AI-enhanced recruitment & technical vetting for CAD design and engineering roles.",
+    reveal: "Every candidate is portfolio-tested for AutoCAD, Revit, CostX, and international engineering standards.",
     href: "/industries/civil-engineering",
-  },
-  {
-    icon: ShieldCheck,
-    title: "ISO-Grade Security",
-    short: "Enterprise data protection and modern office infrastructure in Cebu I.T. Park.",
-    reveal: "Backed by Evo Tech Software Solutions Inc. with dedicated IT support and secure network policies.",
-    href: "/about-us",
   },
   {
     icon: Users,
     title: "Dedicated Full-Time",
     short: "Your offshore specialists work your hours and report directly to your managers.",
-    reveal: "Seamless daily collaboration with full HR, compliance, and long-term staff retention managed by us.",
-    href: "/how-it-works",
+    reveal: "Seamless daily collaboration with full HR, ISO-grade security, and long-term staff retention managed by us.",
+    href: "/about-us",
   },
 ]
 
@@ -202,16 +208,38 @@ export default function HeroSection() {
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     exit={{ opacity: 0, scale: 0.94, x: -20 }}
                     transition={{ duration: 0.55, ease: [0.77, 0, 0.175, 1] }}
-                    className="relative z-10 w-[86%] h-[86%] flex items-center justify-center"
+                    className="relative z-10 w-[88%] h-[88%] flex items-center justify-center"
                   >
-                    <Image
-                      src={slide.image}
-                      alt={slide.badge}
-                      width={460}
-                      height={460}
-                      priority
-                      className="object-contain max-h-full w-auto drop-shadow-[0_25px_45px_rgba(0,194,255,0.22)]"
-                    />
+                    {slide.isPhoto ? (
+                      <div className="relative w-full h-full rounded-md overflow-hidden border border-[#00c2ff]/45 shadow-[0_25px_60px_rgba(0,194,255,0.22)] bg-[#0a1f35]">
+                        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#00c2ff] via-[#00a8e6] to-[#ff0099] z-20" />
+                        <Image
+                          src={slide.image}
+                          alt={slide.badge}
+                          fill
+                          priority
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#061526] via-[#061526]/20 to-transparent z-10" />
+                        <div className="absolute bottom-4 inset-x-4 z-20 flex flex-col gap-1.5">
+                          <span className="self-start px-2.5 py-1 rounded-sm bg-[#ff0099] text-white text-[10px] font-bold uppercase tracking-[0.2em]">
+                            #1 Most Requested Service
+                          </span>
+                          <div className="px-3.5 py-2 rounded-sm bg-[#061526]/85 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider text-[#00c2ff]">
+                            {slide.photoTag}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <Image
+                        src={slide.image}
+                        alt={slide.badge}
+                        width={460}
+                        height={460}
+                        priority
+                        className="object-contain max-h-full w-auto drop-shadow-[0_25px_45px_rgba(0,194,255,0.22)]"
+                      />
+                    )}
                   </motion.div>
                 </AnimatePresence>
               </div>
